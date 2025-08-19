@@ -33,4 +33,13 @@
 .tasksList {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+.noTasksMessage {
+  text-align: center;
+  color: var(--dark-text);
+  opacity: 0.6;
+  font-style: italic;
+  margin-top: 2rem;
 }

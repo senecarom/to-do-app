@@ -83,40 +83,33 @@
   left: 0;
   background: white;
   border-radius: var(--border-radius);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  padding: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   display: flex;
   gap: 0.5rem;
-  z-index: 10;
+  padding: 0.5rem;
+  z-index: 500;
+}
+
+[data-theme="dark"] .colorPicker {
+  background: var(--dark-bg);
 }
 
 .colorOption {
-  width: 24px;
-  height: 24px;
+  width: 25px;
+  height: 25px;
   border-radius: 50%;
   border: 2px solid transparent;
-  cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
 .colorOption:hover {
   transform: scale(1.1);
+  border-color: var(--primary-color);
 }
 
 .datePicker {
   position: absolute;
   bottom: 50px;
-  right: 0;
-  background: white;
-  border-radius: var(--border-radius);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  padding: 0.5rem;
-  z-index: 10;
-}
-
-.dateInput {
-  padding: 0.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  font-family: inherit;
+  left: 0;
+  z-index: 500;
 }

@@ -1,14 +1,13 @@
 // src/components/TaskCard/TaskCard.jsx
 import React, { useState, useRef, useEffect } from 'react';
-import { useTaskCardDnd } from '../../hooks/useDragAndDrop';
 import { useTasks } from '../../context/TaskContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { FaPalette, FaCalendarAlt, FaEdit, FaCheck, FaTrash, FaUndo } from 'react-icons/fa';
 import styles from './TaskCard.module.css';
 import translations from '../../utils/translations';
 import { colorPalette } from '../../utils/colorUtils';
-import { formatDate, getLastDayOfCurrentMonth } from '../../utils/dateUtils'; // getThisMonthRange import edildi
-import { toast } from 'react-toastify'; // toast import edildi
+import { formatDate, getLastDayOfCurrentMonth } from '../../utils/dateUtils';
+import { toast } from 'react-toastify';
 
 const TaskCard = ({ task, columnId, index, onEditClick }) => {
   const { dispatch } = useTasks();
@@ -23,85 +22,76 @@ const TaskCard = ({ task, columnId, index, onEditClick }) => {
   const colorButtonRef = useRef(null);
   const dateButtonRef = useRef(null);
 
-  const { dragRef, isDragging } = useTaskCardDnd(task, columnId, index);
-
-
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (colorPickerRef.current && !colorPickerRef.current.contains(event.target) &&
-        colorButtonRef.current && !colorButtonRef.current.contains(event.target)) {
+      if (
+        colorPickerRef.current &&
+        !colorPickerRef.current.contains(event.target) &&
+        colorButtonRef.current &&
+        !colorButtonRef.current.contains(event.target)
+      ) {
         setShowColorPicker(false);
       }
-    };
-
-    if (showColorPicker) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [showColorPicker]);
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (datePickerRef.current && !datePickerRef.current.contains(event.target) &&
-        dateButtonRef.current && !dateButtonRef.current.contains(event.target)) {
+      if (
+        datePickerRef.current &&
+        !datePickerRef.current.contains(event.target) &&
+        dateButtonRef.current &&
+        !dateButtonRef.current.contains(event.target)
+      ) {
         setShowDatePicker(false);
       }
     };
 
-    if (showDatePicker) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [showDatePicker]);
+  }, []);
 
   const handleToggleComplete = () => {
-    dispatch({ type: 'TOGGLE_COMPLETE', payload: task.id });
-    toast.success(task.completed ? t.taskUncompleted : t.taskCompleted); // Görev tamamlandı/geri alındı bildirimi
+    dispatch({
+      type: 'TOGGLE_COMPLETE',
+      payload: task.id,
+    });
+    const message = task.completed ? t.taskUncompleted : t.taskCompleted;
+    toast.success(message);
   };
 
   const handleDelete = () => {
-    dispatch({ type: 'DELETE_TASK', payload: task.id });
-    toast.info(t.taskDeleted); // Görev silindi bildirimi
+    dispatch({
+      type: 'DELETE_TASK',
+      payload: task.id,
+    });
+    toast.info(t.taskDeleted);
   };
 
   const handleColorChange = (color) => {
     dispatch({
       type: 'CHANGE_COLOR',
-      payload: { id: task.id, color }
+      payload: { id: task.id, color },
     });
     setShowColorPicker(false);
-    toast.success(t.colorChanged); // Renk değişimi bildirimi
+    toast.success(t.colorChanged);
   };
 
   const handleDateChange = (e) => {
-    if (e.target.value) {
-      dispatch({
-        type: 'CHANGE_DATE',
-        payload: { id: task.id, date: e.target.value }
-      });
-      toast.success(t.dateChanged); // Tarih değişimi bildirimi
-    }
+    const newDate = e.target.value;
+    dispatch({
+      type: 'EDIT_TASK',
+      payload: { id: task.id, date: newDate },
+    });
     setShowDatePicker(false);
+    toast.success(t.dateChanged);
   };
 
   return (
-    <div
-      ref={dragRef}
-      className={`${styles.card} ${isDragging ? styles.dragging : ''}`}
-      style={{ backgroundColor: task.color }}
-    >
+    <div className={styles.card} style={{ backgroundColor: task.color }}>
       <div className={styles.content}>
         <h3 className={styles.title}>{task.title}</h3>
-        <p className={styles.description}>{task.description}</p>
-        <div className={styles.date}>
-          {formatDate(task.date)}
-        </div>
+        {task.description && (
+          <p className={styles.description}>{task.description}</p>
+        )}
+        {task.date && <p className={styles.date}>{formatDate(task.date)}</p>}
       </div>
 
       <div className={styles.actions}>
@@ -114,7 +104,6 @@ const TaskCard = ({ task, columnId, index, onEditClick }) => {
           >
             <FaPalette />
           </button>
-
           <button
             ref={dateButtonRef}
             className={styles.actionButton}
@@ -123,7 +112,6 @@ const TaskCard = ({ task, columnId, index, onEditClick }) => {
           >
             <FaCalendarAlt />
           </button>
-
           <button
             className={styles.actionButton}
             onClick={() => onEditClick(task)}
@@ -132,7 +120,6 @@ const TaskCard = ({ task, columnId, index, onEditClick }) => {
             <FaEdit />
           </button>
         </div>
-
         <div className={styles.rightActions}>
           <button
             className={styles.actionButton}
@@ -170,8 +157,8 @@ const TaskCard = ({ task, columnId, index, onEditClick }) => {
         <div ref={datePickerRef} className={styles.datePicker}>
           <input
             type="date"
-            min={new Date().toISOString().split('T')[0]} // Minimum tarih bugünden başlar
-            max={getLastDayOfCurrentMonth()} // Maksimum tarih bu ayın son günü olarak ayarlandı
+            min={new Date().toISOString().split('T')[0]}
+            max={getLastDayOfCurrentMonth()}
             value={task.date}
             onChange={handleDateChange}
             className={styles.dateInput}
