@@ -1,0 +1,27 @@
+/* src/components/Header/Layout.module.css */
+
+.appLayout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ekranın tamamını kaplamasını sağlar */
+  background-color: var(--light-bg); /* Global CSS'den tema renklerini alır */
+  color: var(--dark-text); /* Global CSS'den tema renklerini alır */
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Karanlık tema için özel ayarlamalar, global.css'de de tanımlı */
+/* [data-theme="dark"] .appLayout {
+  background-color: var(--dark-bg);
+  color: var(--light-text);
+} */
+
+.mainContent {
+  flex-grow: 1; /* Ana içeriğin mevcut alanı doldurmasını sağlar */
+  padding: 1rem 0; /* İçerik için üst ve alt boşluk */
+}
+
+@media (min-width: 768px) {
+  .mainContent {
+    padding: 2rem 0; /* Büyük ekranlarda daha fazla boşluk */
+  }
+}

@@ -1,0 +1,36 @@
+/* src/components/TaskColumn/TaskColumn.module.css */
+
+.column {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  /* Geniş ekranlarda sütunların yan yana gelmesi için genişliği ayarla */
+  width: calc(50% - 0.75rem); /* 2 sütun için %50, gap (1.5rem) için yarısını çıkarıyoruz */
+  min-height: 400px;
+  transition: background-color 0.3s;
+}
+
+/* Küçük ekranlar için (768px veya daha az) - global.css'deki media query ile uyumlu */
+@media (max-width: 768px) {
+  .column {
+    width: 100%; /* Mobil görünümde tam genişlik */
+  }
+}
+
+.over {
+  background-color: rgba(67, 97, 238, 0.1);
+}
+
+.columnTitle {
+  text-align: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--primary-color);
+  font-size: var(--font-size-lg);
+}
+
+.tasksList {
+  display: flex;
+  flex-direction: column;
+}

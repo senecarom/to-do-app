@@ -1,0 +1,35 @@
+:root {
+  /* Renkler */
+  --primary-color: #4361ee;
+  --secondary-color: #3f37c9;
+  --success-color: #4cc9f0;
+  --danger-color: #f72585;
+  --warning-color: #f8961e;
+  --light-bg: #f8f9fa;
+  --dark-bg: #212529;
+  --light-text: #f8f9fa;
+  --dark-text: #212529;
+  --border-color: #dee2e6;
+  --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  
+  /* Boyutlar */
+  --header-height: 60px;
+  --container-padding: 1rem;
+  --border-radius: 8px;
+  --transition-speed: 0.3s;
+  
+  /* Tipografi */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-xxl: 2rem;
+}
+
+[data-theme="dark"] {
+  --light-bg: #212529;
+  --dark-bg: #f8f9fa;
+  --light-text: #212529;
+  --dark-text: #f8f9fa;
+  --border-color: #495057;
+}

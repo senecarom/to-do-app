@@ -1,0 +1,59 @@
+/* src/styles/global.css */
+@import './variables.css';
+@import './reset.css';
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--light-bg);
+  color: var(--dark-text);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--dark-bg);
+  color: var(--light-text);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.page-title {
+  text-align: center;
+  margin: 2rem 0;
+  font-size: var(--font-size-xxl);
+  color: var(--primary-color);
+}
+
+/* Sütunların düzenini sağlayan container */
+.columns-container {
+  display: flex; /* Sütunları yan yana sırala */
+  gap: 1.5rem;   /* Sütunlar arasına boşluk ekle */
+  flex-wrap: wrap; /* Gerekirse alt satıra geçmelerini sağla */
+  justify-content: center; /* Sütunları ortala */
+  padding: 1rem; /* İçerik etrafına boşluk ekle */
+}
+
+/* 768px genişliğinden küçük ekranlar için (mobil) */
+@media (max-width: 768px) {
+  .columns-container {
+    flex-direction: column; /* Sütunları alt alta sırala */
+    align-items: center;    /* Sütunları ortala */
+  }
+}
+
+/* React Toastify uyarlaması */
+.Toastify__toast {
+  border-radius: var(--border-radius) !important;
+  font-family: var(--font-family) !important;
+}
+
+.Toastify__toast--success {
+  background: var(--success-color) !important;
+}
+
+.Toastify__toast--error {
+  background: var(--danger-color) !important;
+}
