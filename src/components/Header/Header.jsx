@@ -50,7 +50,7 @@ const Header = () => {
             aria-label={language === 'tr' ? t.english : t.turkish}
           >
             <FaGlobe />
-            <span>{language === 'tr' ? 'TR' : 'EN'}</span>
+            <span>{language === 'tr' ?  'EN' : 'TR'  }</span>
           </button>
         </div>
       </div>
