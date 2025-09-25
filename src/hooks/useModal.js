@@ -1,23 +1,20 @@
-// src/hooks/useModal.js
 import { useState } from 'react';
 
-// Özel modal yönetim hook'u
+// Özel modal yönetim hook'u (Genel kullanım için)
 export const useModal = () => {
-  const [isOpen, setIsOpen] = useState(false); // Modalın açık/kapalı durumu
-  const [itemToEdit, setItemToEdit] = useState(null); // Düzenlenecek öğe (bu durumda görev)
+  const [isOpen, setIsOpen] = useState(false);
+  const [modalData, setModalData] = useState(null);
 
-  // Modalı açan fonksiyon
-  const openModal = (item = null) => {
-    setItemToEdit(item); // Düzenlenecek öğeyi ayarla
-    setIsOpen(true); // Modalı aç
+  const openModal = (data = null) => {
+    setModalData(data);
+    setIsOpen(true);
   };
 
-  // Modalı kapatan fonksiyon
   const closeModal = () => {
-    setIsOpen(false); // Modalı kapat
-    setItemToEdit(null); // Düzenlenecek öğeyi temizle
+    setIsOpen(false);
+    setModalData(null);
   };
 
-  // State'leri ve fonksiyonları dışa aktar
-  return { isOpen, itemToEdit, openModal, closeModal };
+  // State'leri ve fonksiyonları bir nesne olarak dışa aktar
+  return { isOpen, modalData, openModal, closeModal };
 };

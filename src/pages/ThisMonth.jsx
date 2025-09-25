@@ -11,11 +11,11 @@ import { useModal } from '../hooks/useModal';
 import translations from '../utils/translations';
 
 const ThisMonth = () => {
-  // AddTaskModal için state
-  const [isAddTaskModalOpen, setIsAddTaskModalOpen] = useState(false); // useState() şeklinde kullanıldı
+  // 1. AddTaskModal için useModal hook'unu bir değişkene atıyoruz.
+  const addModal = useModal();
 
-  // EditTaskModal için useModal hook'unu kullan
-  const { isOpen: isEditModalOpen, itemToEdit: taskToEdit, openModal: openEditModal, closeModal: closeEditModal } = useModal();
+  // 2. EditTaskModal için useModal hook'unu başka bir değişkene atıyoruz.
+  const editModal = useModal();
 
   const monthTasks = useDateFilter('this-month');
   const { language } = useLanguage();
@@ -30,28 +30,32 @@ const ThisMonth = () => {
           title={t.tasks}
           tasks={monthTasks}
           columnId="tasks"
-          onEditTask={openEditModal}
+          // Edit butonuna basıldığında editModal nesnesindeki openModal fonksiyonunu çağırıyoruz.
+          onEditTask={editModal.openModal}
         />
 
         <TaskColumn
           title={t.completed}
           tasks={monthTasks}
           columnId="completed"
-          onEditTask={openEditModal}
+          onEditTask={editModal.openModal}
         />
       </div>
 
-      <FloatingButton onClick={() => setIsAddTaskModalOpen(true)} />
+      {/* Floating button artık 'addModal' nesnesi üzerinden openModal fonksiyonunu çağırıyor. */}
+      <FloatingButton onClick={addModal.openModal} />
 
+      {/* AddTaskModal, 'addModal' nesnesindeki state ve fonksiyonları prop olarak alıyor. */}
       <AddTaskModal
-        isOpen={isAddTaskModalOpen}
-        onClose={() => setIsAddTaskModalOpen(false)}
+        isOpen={addModal.isOpen}
+        onClose={addModal.closeModal}
       />
 
+      {/* EditTaskModal, 'editModal' nesnesindeki state ve fonksiyonları prop olarak alıyor. */}
       <EditTaskModal
-        isOpen={isEditModalOpen}
-        onClose={closeEditModal}
-        task={taskToEdit}
+        isOpen={editModal.isOpen}
+        onClose={editModal.closeModal}
+        task={editModal.modalData}
       />
     </div>
   );
