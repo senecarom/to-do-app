@@ -3,6 +3,8 @@ import { Routes, Route } from 'react-router-dom';
 import { TaskProvider } from '../context/TaskContext';
 import { ThemeProvider } from '../context/ThemeContext';
 import { LanguageProvider } from '../context/LanguageContext';
+// YENİ: ModalProvider'ı import ediyoruz
+import { ModalProvider } from '../context/ModalContext'; 
 import Layout from '../components/Header/Layout';
 import Today from '../pages/Today';
 import Tomorrow from '../pages/Tomorrow';
@@ -14,15 +16,18 @@ const AppRouter = () => {
     <ThemeProvider>
       <LanguageProvider>
         <TaskProvider>
-          <Routes>
-            <Route path="/" element={<Layout />}>
-              <Route index element={<Today />} />
-              <Route path="today" element={<Today />} />
-              <Route path="tomorrow" element={<Tomorrow />} />
-              <Route path="this-week" element={<ThisWeek />} />
-              <Route path="this-month" element={<ThisMonth />} />
-            </Route>
-          </Routes>
+          {/* YENİ: Uygulamayı ModalProvider ile sarmalıyoruz */}
+          <ModalProvider>
+            <Routes>
+              <Route path="/" element={<Layout />}>
+                <Route index element={<Today />} />
+                <Route path="today" element={<Today />} />
+                <Route path="tomorrow" element={<Tomorrow />} />
+                <Route path="this-week" element={<ThisWeek />} />
+                <Route path="this-month" element={<ThisMonth />} />
+              </Route>
+            </Routes>
+          </ModalProvider>
         </TaskProvider>
       </LanguageProvider>
     </ThemeProvider>

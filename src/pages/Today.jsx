@@ -7,15 +7,20 @@ import AddTaskModal from '../components/modals/AddTaskModal/AddTaskModal';
 import EditTaskModal from '../components/modals/EditTaskModal/EditTaskModal';
 import { useDateFilter } from '../hooks/useDateFilter';
 import { useLanguage } from '../context/LanguageContext';
-import { useModal } from '../hooks/useModal';
+// DEĞİŞİKLİK: useModal yerine useModalContext import ediliyor
+import { useModalContext } from '../context/ModalContext';
 import translations from '../utils/translations';
 
 const Today = () => {
-  // 1. AddTaskModal için useModal hook'unu bir değişkene atıyoruz.
-  const addModal = useModal();
-
-  // 2. EditTaskModal için useModal hook'unu başka bir değişkene atıyoruz.
-  const editModal = useModal();
+  // DEĞİŞİKLİK: useModal hook'u yerine context'ten değerler alınıyor
+  const {
+    isAddModalOpen,
+    openAddModal,
+    closeAddModal,
+    isEditModalOpen,
+    closeEditModal,
+    editModalData,
+  } = useModalContext();
 
   const todayTasks = useDateFilter('today');
   const { language } = useLanguage();
@@ -30,32 +35,30 @@ const Today = () => {
           title={t.tasks}
           tasks={todayTasks}
           columnId="tasks"
-          // Edit butonuna basıldığında editModal nesnesindeki openModal fonksiyonunu çağırıyoruz.
-          onEditTask={editModal.openModal}
+          // DEĞİŞİKLİK: onEditTask prop'u kaldırıldı
         />
 
         <TaskColumn
           title={t.completed}
           tasks={todayTasks}
           columnId="completed"
-          onEditTask={editModal.openModal}
+          // DEĞİŞİKLİK: onEditTask prop'u kaldırıldı
         />
       </div>
 
-      {/* Floating button artık 'addModal' nesnesi üzerinden openModal fonksiyonunu çağırıyor. */}
-      <FloatingButton onClick={addModal.openModal} />
+      {/* Floating button doğrudan context'teki openAddModal fonksiyonunu çağırıyor */}
+      <FloatingButton onClick={openAddModal} />
 
-      {/* AddTaskModal, 'addModal' nesnesindeki state ve fonksiyonları prop olarak alıyor. */}
+      {/* Modallar context'ten gelen state ve fonksiyonları kullanıyor */}
       <AddTaskModal
-        isOpen={addModal.isOpen}
-        onClose={addModal.closeModal}
+        isOpen={isAddModalOpen}
+        onClose={closeAddModal}
       />
 
-      {/* EditTaskModal, 'editModal' nesnesindeki state ve fonksiyonları prop olarak alıyor. */}
       <EditTaskModal
-        isOpen={editModal.isOpen}
-        onClose={editModal.closeModal}
-        task={editModal.modalData}
+        isOpen={isEditModalOpen}
+        onClose={closeEditModal}
+        task={editModalData}
       />
     </div>
   );

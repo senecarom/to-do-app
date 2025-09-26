@@ -2,6 +2,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useTasks } from '../../context/TaskContext';
 import { useLanguage } from '../../context/LanguageContext';
+// YENİ: useModalContext import edildi
+import { useModalContext } from '../../context/ModalContext';
 import { FaPalette, FaCalendarAlt, FaEdit, FaCheck, FaTrash, FaUndo } from 'react-icons/fa';
 import styles from './TaskCard.module.css';
 import translations from '../../utils/translations';
@@ -9,10 +11,14 @@ import { colorPalette } from '../../utils/colorUtils';
 import { formatDate, getLastDayOfCurrentMonth } from '../../utils/dateUtils';
 import { toast } from 'react-toastify';
 
-const TaskCard = ({ task, columnId, index, onEditClick }) => {
+// DEĞİŞİKLİK: onEditClick prop'u kaldırıldı
+const TaskCard = ({ task, columnId, index }) => {
   const { dispatch } = useTasks();
   const { language } = useLanguage();
   const t = translations[language];
+
+  // YENİ: Modal context'inden openEditModal fonksiyonunu alıyoruz
+  const { openEditModal } = useModalContext();
 
   const [showColorPicker, setShowColorPicker] = useState(false);
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -114,7 +120,8 @@ const TaskCard = ({ task, columnId, index, onEditClick }) => {
           </button>
           <button
             className={styles.actionButton}
-            onClick={() => onEditClick(task)}
+            // DEĞİŞİKLİK: onClick artık doğrudan context'teki openEditModal'ı çağırıyor
+            onClick={() => openEditModal(task)}
             aria-label={t.edit}
           >
             <FaEdit />

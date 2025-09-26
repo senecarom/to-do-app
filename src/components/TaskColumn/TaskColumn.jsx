@@ -5,7 +5,8 @@ import styles from './TaskColumn.module.css';
 import { useLanguage } from '../../context/LanguageContext';
 import translations from '../../utils/translations';
 
-const TaskColumn = ({ title, tasks, columnId, onEditTask }) => {
+// DEĞİŞİKLİK: onEditTask prop'u kaldırıldı
+const TaskColumn = ({ title, tasks, columnId }) => {
   const { language } = useLanguage();
   const t = translations[language];
 
@@ -26,7 +27,7 @@ const TaskColumn = ({ title, tasks, columnId, onEditTask }) => {
               task={task}
               columnId={columnId}
               index={index}
-              onEditClick={onEditTask}
+              // DEĞİŞİKLİK: onEditClick prop'u kaldırıldı
             />
           ))
         ) : (
