@@ -5,7 +5,7 @@ import { ThemeProvider } from '../context/ThemeContext';
 import { LanguageProvider } from '../context/LanguageContext';
 // YENİ: ModalProvider'ı import ediyoruz
 import { ModalProvider } from '../context/ModalContext'; 
-import Layout from '../components/Header/Layout';
+import MainLayout from '../components/layout/MainLayout';
 import Today from '../pages/Today';
 import Tomorrow from '../pages/Tomorrow';
 import ThisWeek from '../pages/ThisWeek';
@@ -19,7 +19,7 @@ const AppRouter = () => {
           {/* YENİ: Uygulamayı ModalProvider ile sarmalıyoruz */}
           <ModalProvider>
             <Routes>
-              <Route path="/" element={<Layout />}>
+              <Route path="/" element={<MainLayout />}>
                 <Route index element={<Today />} />
                 <Route path="today" element={<Today />} />
                 <Route path="tomorrow" element={<Tomorrow />} />

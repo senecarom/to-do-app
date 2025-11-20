@@ -1,11 +1,11 @@
 // src/components/Header/Layout.jsx
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import Header from './Header'; // Aynı dizindeki Header'ı import ediyoruz
+import Header from '../Header/Header'; // Aynı dizindeki Header'ı import ediyoruz
 import { useTheme } from '../../context/ThemeContext'; // Tema bağlamını kullanmak için
-import styles from './Layout.module.css'; // Layout'a özel CSS dosyası
+import styles from './MainLayout.module.css'; // Layout'a özel CSS dosyası
 
-const Layout = () => {
+const MainLayout = () => {
   const { theme } = useTheme();
 
   return (
@@ -20,4 +20,4 @@ const Layout = () => {
   );
 };
 
-export default Layout;
+export default MainLayout;
