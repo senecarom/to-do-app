@@ -25,9 +25,7 @@ const TaskColumn = ({ title, tasks, columnId }) => {
             <TaskCard
               key={task.id}
               task={task}
-              columnId={columnId}
-              index={index}
-              // DEĞİŞİKLİK: onEditClick prop'u kaldırıldı
+            // DEĞİŞİKLİK: onEditClick prop'u kaldırıldı
             />
           ))
         ) : (

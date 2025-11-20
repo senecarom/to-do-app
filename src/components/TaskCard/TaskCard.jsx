@@ -12,7 +12,7 @@ import { formatDate, getLastDayOfCurrentMonth } from '../../utils/dateUtils';
 import { toast } from 'react-toastify';
 
 // DEĞİŞİKLİK: onEditClick prop'u kaldırıldı
-const TaskCard = ({ task, columnId, index }) => {
+const TaskCard = ({ task }) => {
   const { dispatch } = useTasks();
   const { language } = useLanguage();
   const t = translations[language];

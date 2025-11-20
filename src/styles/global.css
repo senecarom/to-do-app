@@ -9,10 +9,10 @@ body {
   transition: background-color var(--transition-speed), color var(--transition-speed);
 }
 
-[data-theme="dark"] body {
+/* [data-theme="dark"] body {
   background-color: var(--dark-bg);
   color: var(--light-text);
-}
+} */
 
 .container {
   max-width: 1200px;

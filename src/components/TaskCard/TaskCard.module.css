@@ -5,7 +5,7 @@
   box-shadow: var(--card-shadow);
   transition: transform 0.2s, box-shadow 0.2s;
   position: relative;
-  background-color: white;
+  background-color: rgb(210, 209, 209);
 }
 
 .card:hover {
@@ -13,9 +13,9 @@
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
 }
 
-.dragging {
+/* .dragging {
   opacity: 0.5;
-}
+} */
 
 .content {
   margin-bottom: 1rem;

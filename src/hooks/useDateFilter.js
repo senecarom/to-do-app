@@ -7,9 +7,14 @@ import {
   getThisMonthRange 
 } from '../utils/dateUtils';
 
+// useDateFilter ismi yerine useFilterTasksByDate ismi daha uygun olur
 export const useDateFilter = (period) => {
   const { tasks } = useContext(TaskContext);
   
+  /*filterTasks isminde ayrı bir fonksiyon oluşturmaya gerek yok gereksiz
+  onun yerine filterTasks'ın içine yazılanlar direkt useDateFilter fonksiyonunda 
+  olması daha doğru hem chatgpt hem de gemini'a sordum ve daha doğru olur dediler
+  */
   const filterTasks = () => {
     const today = getToday();
     const tomorrow = getTomorrow();
